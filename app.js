@@ -191,7 +191,7 @@ function gerinc(valasztott) {
     <polygon class="hegy" points="0,${H} ${p.join(' ')} ${W},${y(n - 1) + 30} ${W},${H}"/>
     <polyline class="ut" points="${p.join(' ')}"/>${mi > 0 ? `<polyline class="megtett" points="${p.slice(0, mi + 1).join(' ')}"/>` : ''}
     ${TERV.map((d, i) => { const a = A.napok[d.d]; return `<g class="nap ${d.tip} ${a?.aktiv ? 'kesz' : ''} ${d.d === ma ? 'ma' : ''} ${d.d === valasztott ? 'val' : ''}" data-d="${d.d}" tabindex="0" role="button" aria-label="${kiirNap(d.d)}: ${esc(d.cim)}"><title>${kiirNap(d.d)}: ${esc(d.cim)}</title><circle class="fog" cx="${x(i)}" cy="${y(i)}" r="14"/>${d.tip === 'proba' || d.tip === 'verseny' ? `<path class="zaszlo" d="M${x(i)} ${y(i)}v-24l15 6-15 6"/>` : ''}<circle class="pont" cx="${x(i)}" cy="${y(i)}" r="${d.d === ma ? 8 : d.tip === 'piheno' || d.tip === 'si' ? 3.5 : 5}"/></g>`; }).join('')}
-  </svg><div class="tengely">${[[0, 'dec. 14.'], [14, '1. próba, 12. 28.'], [20, '2. próba, 01. 03.'], [27, 'főpróba, 01. 10.'], [36, 'verseny']].map(([i, s]) => `<span style="left:${x(i) / 10}%">${s}</span>`).join('')}</div></div>`;
+  </svg><div class="tengely">${[[0, 'dec. 14.'], [14, '1. próba, dec. 28.'], [20, '2. próba, jan. 3.'], [27, 'főpróba, jan. 10.'], [36, 'verseny']].map(([i, s]) => `<span style="left:${x(i) / 10}%">${s}</span>`).join('')}</div></div>`;
 }
 const DICSER = ['Szép munka, csak így tovább!', 'Jöhet a következő kapu!', 'Egyre közelebb a csúcs.', 'Ez már majdnem vizsgaforma.'];
 const lepesIkon = n => /^Lecke/.test(n) ? 'lecke' : /^Gyak/.test(n) ? 'gyak' : /^(Bemel|A próba h)/.test(n) ? 'hibak' : /^Főell/.test(n) ? 'korona' : /^Lezár/.test(n) ? 'csillag' : /próba|Szint/.test(n) ? 'proba' : 'kihivas';
@@ -281,7 +281,7 @@ function bemelegit(n, vege) {
 function felmero() {
   const t = Object.keys(TEMAK).filter(x => TEMAK[x].s), k = t.flatMap(x => valogat([x], Math.max(1, Math.round(TEMAK[x].s / 300 * 40))));
   while (k.length > 40) k.splice(Math.random() * k.length | 0, 1); if (k.length < 40) { const v = new Set(k); k.push(...valogat(t, 80).filter(q => !v.has(q)).slice(0, 40 - k.length)); }
-  ujra(`<section class="szuk"><div class="kozep">${kabala()}</div><h1>Szintfelmérő</h1><p>40 kérdés mind a négy témakörből. Nem baj, ha sokat nem tudsz: éppen ezt akarjuk megtalálni. Ha nem vagy biztos, tippelj, a versenyen is így érdemes.</p><p class="halk">Az 1-6 számokkal is válaszolhatsz, az Enter visz tovább.</p>${gomb('ok', 'Kezdjük')}</section>`);
+  ujra(`<section class="szuk"><div class="kozep">${kabala()}</div><h1>Szintfelmérő</h1><p>40 kérdés mind a négy témakörből. Nem baj, ha sokat nem tudsz: éppen ezt akarjuk megtalálni. Ha nem vagy biztos, tippelj, a versenyen is így érdemes.</p><p class="halk">Az 1–6 számokkal is válaszolhatsz, az Enter visz tovább.</p>${gomb('ok', 'Kezdjük')}</section>`);
   $('#ok').onclick = () => kviz({ kerdesek: kever(k), vege: e => { jelveny('elso'); A.felmero = { d: MA(), jok: e.jok, ossz: e.ossz }; ment(); const b = becsles(); osszegzo(`Kiindulópont: kb. ${Math.round(b.ossz)} pont a 300-ból`, e); } });
 }
 

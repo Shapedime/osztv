@@ -6,7 +6,7 @@ window.TEMAK = {
   html: { nev: 'HTML', v: 0, s: 22 }, css: { nev: 'CSS', v: 0, s: 19 }, bootstrap: { nev: 'Bootstrap', v: 0, s: 8 },
   js1: { nev: 'JavaScript alapok', v: 0, s: 17 }, js2: { nev: 'Tömbök, DOM, aszinkron', v: 0, s: 24 },
   sql1: { nev: 'SQL-lekérdezések', v: 1, s: 19 }, sql2: { nev: 'SQL haladó', v: 1, s: 20 },
-  http: { nev: 'HTTP és REST', v: 1, s: 26 }, arch: { nev: 'Backend felépítés', v: 1, s: 25 },
+  http: { nev: 'HTTP és REST', v: 1, s: 26 }, arch: { nev: 'A backend felépítése', v: 1, s: 25 },
   hw: { nev: 'Hardver', v: 2, s: 24 }, parancs: { nev: 'Rendszer és parancsok', v: 2, s: 10 },
   halo: { nev: 'Hálózat', v: 2, s: 13 }, bizt: { nev: 'Biztonság és felhő', v: 2, s: 13 },
   git: { nev: 'Git', v: 3, s: 30 }, agilis: { nev: 'Agilis és projekt', v: 3, s: 10 }, teszt: { nev: 'Tesztelés', v: 3, s: 20 } };
@@ -33,7 +33,7 @@ window.TERV = [
   { d: '2026-12-30', tip: 'tanul', cim: 'Tesztelés', lecke: 'teszt', temak: ['teszt'], kihivas: 'fonok:teszt' },
   { d: '2026-12-31', tip: 'piheno', cim: 'Pihenő' },
   { d: '2027-01-01', tip: 'piheno', cim: 'Pihenő' },
-  { d: '2027-01-02', tip: 'tanul', cim: 'Backend felépítés', lecke: 'arch', temak: ['arch'], kihivas: 'hiba' },
+  { d: '2027-01-02', tip: 'tanul', cim: 'A backend felépítése', lecke: 'arch', temak: ['arch'], kihivas: 'hiba' },
   { d: '2027-01-03', tip: 'proba', cim: '2. próba: 2025-ös sor', ev: 2025, cel: 165 },
   { d: '2027-01-04', tip: 'hibak', cim: 'A 2. próba hibái', kihivas: 'szabad' },
   { d: '2027-01-05', tip: 'tanul', cim: 'Bootstrap és reszponzív oldal', lecke: 'bootstrap', temak: ['bootstrap', 'css'], kihivas: 'villam', cserelheto: 1 },

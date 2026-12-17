@@ -22,7 +22,7 @@ css: { cim: 'CSS: szelektorok és dobozok', temak: ['css'], blokkok: [
   { gyors: { k: '`border-width: 10px 1px 5px 20px` esetén mekkora a bal oldali keret?', v: ['10px', '1px', '5px', '20px'], j: 3, m: 'Óramutató járása szerint: fent, jobb, lent, bal.' } },
   { h: 'Mértékegységek' },
   { kartyak: [['`em`', 'A **szülő** betűméretéhez képest'], ['`rem`', 'A **gyökér** (html) betűméretéhez képest'], ['`vw`', 'A látható **szélesség** 1%-a'], ['`vh`', 'A látható **magasság** 1%-a'], ['`%`', 'A szülő méretéhez képest'], ['`px`', 'Rögzített képpont']] },
-  { tabla: { fej: ['Mit szeretnél?', 'Így'], sorok: [['Dőlt', '`font-style: italic`'], ['Félkövér', '`font-weight: bold`'], ['Aláhúzás le', '`text-decoration: none`'], ['Betűtípus', '`font-family: Arial`'], ['Betűszín', '`color: blue`'], ['Egérre váltás', '`a:hover { ... }`']] } } ],
+  { tabla: { fej: ['Mit szeretnél?', 'Így'], sorok: [['Dőlt', '`font-style: italic`'], ['Félkövér', '`font-weight: bold`'], ['Aláhúzás kikapcsolása', '`text-decoration: none`'], ['Betűtípus', '`font-family: Arial`'], ['Betűszín', '`color: blue`'], ['Ha fölé visszük az egeret', '`a:hover { ... }`']] } } ],
   vidd: ['`.` osztály, `#` azonosító, szóköz: bárhol belül, `>`: közvetlen gyerek.', 'Négy érték: fent, jobb, lent, bal.', '`em` a szülőhöz, `rem` a gyökérhez, `vw` a képernyőhöz igazodik.'] },
 
 js1: { cim: 'JavaScript 1: változók és típusok', temak: ['js1'], blokkok: [
@@ -44,7 +44,7 @@ js2: { cim: 'JavaScript 2: tömbök, DOM, aszinkron', temak: ['js2'], blokkok: [
   { kod: 'const gomb = document.getElementById("mentes");   // nincs #\nconst elso = document.querySelector(".kartya");    // CSS-szelektor\n\ngomb.addEventListener("click", mentes);            // nincs "on", nincs ()' },
   { gyors: { k: 'Miért hibás: `gomb.addEventListener("click", mentes())`?', v: ['Hiányzik a # jel', 'Azonnal lefut, nem kattintáskor', 'Az "onclick" a helyes név'], j: 1, m: 'A zárójel meghívja a függvényt. Itt csak átadni kell.' } },
   { h: 'Egy kérés útja' },
-  { lep: [['fetch(url)', 'Elindul a kérés. Azonnal kapsz egy **Promise**-t, ami még *függőben* van.'], ['await', 'A függvény itt vár, de a böngésző közben nem fagy le.'], ['válasz', 'A Promise **teljesült**. A `valasz.ok` megmondja, 2xx-es volt-e a kód.'], ['await valasz.json()', 'A törzs kiolvasása is Promise, ezért ide is kell `await`.'], ['catch', 'Ha nincs hálózat, a Promise **elutasított** lesz, és a `catch` ág fut le.']] },
+  { lep: [['fetch(url)', 'Elindul a kérés. Azonnal kapsz egy **Promise**-t, amely még *függőben* van.'], ['await', 'A függvény itt vár, de a böngésző közben nem fagy le.'], ['válasz', 'A Promise **teljesült**. A `valasz.ok` megmondja, 2xx-es volt-e a kód.'], ['await valasz.json()', 'A törzs kiolvasása is Promise, ezért ide is kell `await`.'], ['catch', 'Ha nincs hálózat, a Promise **elutasított** lesz, és a `catch` ág fut le.']] },
   { h: 'Reguláris kifejezések' },
   { tabla: { fej: ['Jel', 'Jelentés'], sorok: [['`^` és `$`', 'szöveg eleje és vége'], ['`[0-9]` vagy `\\d`', 'egy számjegy'], ['`[A-Z]`', 'egy nagybetű'], ['`{3}`', 'pontosan három'], ['`+`  `*`  `?`', '1 vagy több, 0 vagy több, 0 vagy 1']] } },
   { w: 'regex' },
@@ -58,7 +58,7 @@ bootstrap: { cim: 'Bootstrap és reszponzív oldal', temak: ['bootstrap', 'css']
   { tabla: { fej: ['Jel', 'Ettől', 'Jellemzően'], sorok: [['(nincs)', '0', 'telefon'], ['`sm`', '576px', 'fekvő telefon'], ['`md`', '768px', 'tablet'], ['`lg`', '992px', 'laptop'], ['`xl`', '1200px', 'asztali gép'], ['`xxl`', '1400px', 'nagy monitor']] } },
   { h: 'Az osztálynevek rövidítések' },
   { kartyak: [['`mt-3`', '**m**argin **t**op, 3-as méret'], ['`px-2`', '**p**adding vízszintesen (x), 2-es'], ['`g-5`', '**g**utter: rácsköz, 5-ös'], ['`text-center`', 'Középre zárt szöveg'], ['`text-uppercase`', 'Csupa nagybetű'], ['`d-none`', '**d**isplay: none, rejtett']] },
-  { gyors: { k: 'Mekkora a `col-lg-4` 800px széles ablakban?', v: ['A sor harmada', 'A teljes szélesség', 'A sor negyede'], j: 1, m: 'A `lg` csak 992px-től él, alatta egymás alá kerülnek az oszlopok.' } },
+  { gyors: { k: 'Mekkora a `col-lg-4` 800px széles ablakban?', v: ['A sor harmada', 'A teljes szélesség', 'A sor negyede'], j: 1, m: 'Az `lg` csak 992px-től él, alatta egymás alá kerülnek az oszlopok.' } },
   { sz: 'A `<meta name="viewport" content="width=device-width, initial-scale=1">` nélkül a telefon asztali méretben mutatja az oldalt. Az **ikonok külön csomagban** vannak (Bootstrap Icons).' } ],
   vidd: ['sm 576, md 768, lg 992, xl 1200, xxl 1400.', '12 oszlop, `col-md-6` a fele.', 'm: margin, p: padding, g: rácsköz.'] },
 
@@ -128,7 +128,7 @@ hw: { cim: 'Hardver, felhő, biztonság', temak: ['hw', 'bizt'], blokkok: [
   vidd: ['I = P / U, U = R · I.', 'IaaS gépet ad, PaaS platformot, SaaS kész programot.', 'IDS jelez, IPS be is avatkozik.'] },
 
 parancs: { cim: 'Parancssor: Linux és Windows', temak: ['parancs'], blokkok: [
-  { sz: 'A kérdések zöme ugyanaz a tucatnyi parancs. Próbáld ki őket ebben a kis játék-terminálban, nem tudsz elrontani semmit.' },
+  { sz: 'A kérdések zöme ugyanaz a tucatnyi parancs. Próbáld ki őket ebben a kis játékterminálban, nem tudsz elrontani semmit.' },
   { w: 'terminal' },
   { h: 'Szótár' },
   { tabla: { fej: ['Mit?', 'Linux', 'Windows'], sorok: [['Listázás', '`ls`', '`dir`'], ['Hol vagyok?', '`pwd`', '`cd`'], ['Másolás', '`cp`', '`copy`'], ['Átnevezés', '`mv`', '`ren`'], ['Törlés', '`rm`', '`del`'], ['Fájl tartalma', '`cat`', '`type`'], ['IP-cím', '`ip a`', '`ipconfig`'], ['Üres fájl', '`touch`', '-']] } },
@@ -146,7 +146,7 @@ halo: { cim: 'Hálózat: egy csomag kalandjai', temak: ['halo'], blokkok: [
   { h: 'Kinek mi a dolga?' },
   { tabla: { fej: ['Név', 'Feladat'], sorok: [['DHCP', 'IP-címet **oszt**'], ['DNS', 'nevet fordít IP-címre'], ['ARP', 'IP-címhez MAC-címet keres'], ['NAT', 'belső címet fordít külsőre'], ['Átjáró', 'kijárat a külső hálózat felé']] } },
   { gyors: { k: 'A gép eléri a szomszédos gépeket, de az internetet nem. Mi a gyanús?', v: ['Az alapértelmezett átjáró', 'A hálózati kábel', 'A MAC-cím'], j: 0, m: 'A helyi hálózathoz nem kell átjáró, kifelé viszont igen.' } },
-  { sz: 'A switch, ha nem ismeri a cél MAC-címét, **minden portra** kiküldi a keretet, kivéve ahonnan jött. Portok: FTP 21, SSH 22, SMTP 25, DNS 53, HTTP 80, HTTPS 443.' } ],
+  { sz: 'A switch, ha nem ismeri a cél MAC-címét, **minden portra** kiküldi a keretet, kivéve azt, amelyiken jött. Portok: FTP 21, SSH 22, SMTP 25, DNS 53, HTTP 80, HTTPS 443.' } ],
   vidd: ['MAC: 2. réteg, IP: 3. réteg, TCP/UDP: 4. réteg.', 'Kiosztható cím: 2^n - 2.', 'DHCP címet oszt, DNS nevet fordít.'] },
 
 git1: { cim: 'Git 1: a négy állomás', temak: ['git'], blokkok: [
@@ -166,25 +166,25 @@ git2: { cim: 'Git 2 és csapatmunka', temak: ['git', 'agilis'], blokkok: [
   { sz: '**Nyílt projektnél:** fork (saját másolat), módosítás, majd **pull request**: „kérem, olvaszd be”.' },
   { h: 'Próbáld ki: miért jó a WIP-korlát?' }, { w: 'kanban' },
   { h: 'Scrum szerepek és események' },
-  { kartyak: [['Product Owner', 'Mit csináljunk? A **backlog** gazdája'], ['Scrum Master', 'Segít, **akadályt hárít**, nem főnök'], ['Sprint', '1-4 hetes munkaszakasz'], ['Daily', 'Napi 15 perces egyeztetés'], ['Review', 'A **termék** bemutatása'], ['Retrospektív', 'A **csapatmunka** javítása']] },
+  { kartyak: [['Product Owner', 'Mit csináljunk? A **backlog** gazdája'], ['Scrum Master', 'Segít, **akadályt hárít**, nem főnök'], ['Sprint', '1–4 hetes munkaszakasz'], ['Daily', 'Napi 15 perces egyeztetés'], ['Review', 'A **termék** bemutatása'], ['Retrospektív', 'A **csapatmunka** javítása']] },
   { sz: 'User story: *Mint **diák**, szeretném **látni a hibáimat**, hogy **célzottan gyakorolhassak***. Szereplő, igény, érték.' },
   { h: 'Kritikus út' }, { sz: 'A leghosszabb összefüggő feladatsor. Ami ezen csúszik, azzal csúszik az egész projekt.' },
-  { gyors: { k: 'A (3 nap), utána B (2 nap) és C (5 nap) párhuzamosan. Mi a kritikus út?', v: ['A-B, 5 nap', 'A-C, 8 nap', 'A-B-C, 10 nap'], j: 1, m: 'Párhuzamos feladatoknál a hosszabb ág számít: 3 + 5 = 8.' } },
+  { gyors: { k: 'A (3 nap), utána B (2 nap) és C (5 nap) párhuzamosan. Mi a kritikus út?', v: ['A–B, 5 nap', 'A–C, 8 nap', 'A–B–C, 10 nap'], j: 1, m: 'Párhuzamos feladatoknál a hosszabb ág számít: 3 + 5 = 8.' } },
   { sz: 'Projektszakaszok: **indítás, tervezés, végrehajtás, ellenőrzés, lezárás**. Háromszög: **idő, költség, terjedelem**. Időbeli terv: **Gantt-diagram**.' } ],
   vidd: ['merge megtartja a történetet, rebase átírja.', 'Scrum Master segít, Product Owner sorrendet ad.', 'Kritikus út = a leghosszabb út.'] },
 
 teszt: { cim: 'Tesztelés: okosan, nem mindent', temak: ['teszt'], blokkok: [
   { h: 'A tesztpiramis' }, { w: 'piramis' },
-  { h: 'Alapelvek, amiket szeretnek kérdezni' },
+  { h: 'Alapelvek, amelyeket szeretnek kérdezni' },
   { kartyak: [['Kimerítő teszt', '**Lehetetlen**: túl sok eset van'], ['Korai tesztelés', 'Minél korábban, annál **olcsóbb** (shift-left)'], ['Hibafürtök', 'A hibák **kevés helyen** gyűlnek'], ['Kopás (féregirtó)', 'Ugyanaz a teszt már nem talál **új** hibát'], ['Hibátlanság tévhite', 'Hibátlan is lehet **használhatatlan**'], ['Statikus teszt', 'A kód **futtatása nélkül**']] },
   { h: 'AAA: egy teszt három része' },
   { kod: '[Test]\npublic void Osszead_KetSzam() {\n  var szamolo = new Szamolo();          // Arrange: előkészítés\n  var eredmeny = szamolo.Osszead(2, 3); // Act: végrehajtás\n  Assert.AreEqual(5, eredmeny);         // Assert: ellenőrzés\n}' },
   { sz: 'A `[SetUp]` vagy `@Before` **minden teszt előtt** lefut, így mindegyik azonos állapotból indul.' },
   { h: 'TDD kör' },
-  { lep: [['Piros', 'Írsz egy tesztet, ami **elbukik**, mert a kód még nincs meg.'], ['Zöld', 'Megírod a **legkevesebb** kódot, amivel átmegy.'], ['Szépítés', 'Rendbe teszed a kódot. A teszt véd attól, hogy közben elrontsd.']] },
+  { lep: [['Piros', 'Írsz egy tesztet, amely **elbukik**, mert a kód még nincs meg.'], ['Zöld', 'Megírod a **legkevesebb** kódot, amellyel átmegy.'], ['Szépítés', 'Rendbe teszed a kódot. A teszt véd attól, hogy közben elrontsd.']] },
   { h: 'Határértékek: találd meg a hibát' }, { w: 'hatar' },
   { gyors: { k: 'A teszt ne küldjön valódi e-mailt. Mit használsz?', v: ['Mockot', 'Éles szervert', 'Terheléses tesztet'], j: 0, m: 'A mock helyettesíti a külső szolgáltatást, és azt is megmondja, meghívták-e.' } },
-  { tabla: { fej: ['Teszt', 'Kérdés, amire válaszol'], sorok: [['Regressziós', 'Nem rontottuk el, ami jó volt?'], ['Terheléses', 'Bírja a várt forgalmat?'], ['Stressz', 'Mi történik a határon túl?'], ['Átvételi (UAT)', 'Ezt kérte a megrendelő?']] } } ],
+  { tabla: { fej: ['Teszt', 'Kérdés, amelyre válaszol'], sorok: [['Regressziós', 'Nem rontottuk el, ami jó volt?'], ['Terheléses', 'Bírja a várt forgalmat?'], ['Stressz', 'Mi történik a határon túl?'], ['Átvételi (UAT)', 'Ezt kérte a megrendelő?']] } } ],
   vidd: ['Egységteszt: egy metódus. Integrációs: részek együtt.', 'AAA: előkészít, végrehajt, ellenőriz.', 'TDD: előbb a teszt, aztán a kód.'] }
 };
 // melyik lecke tartozik egy témához (célzott napokhoz)
