@@ -141,7 +141,6 @@ parancs: { cim: 'Parancssor: Linux és Windows', temak: ['parancs'], blokkok: [
 
 halo: { cim: 'Hálózat: egy csomag kalandjai', temak: ['halo'], blokkok: [
   { h: 'Küldj el egy üzenetet a rétegeken át' }, { w: 'retegek' },
-  { h: 'Alhálózat-számoló' }, { sz: 'Húzd a maszkot, és figyeld a tartományt. Kiosztható címek: 2 a gépbitek számán, **mínusz 2**.' }, { w: 'alhalo' },
   { h: 'Magáncímek' },
   { kartyak: [['`10.x.x.x`', 'Magáncím, A osztály'], ['`172.16.x.x`', 'Magáncím, **16-tól 31-ig**'], ['`172.32.x.x`', 'Ez már **nem** magáncím!'], ['`192.168.x.x`', 'Magáncím, C osztály'], ['`127.0.0.1`', 'Saját gép (localhost)'], ['IPv6', '128 bit = **16 bájt**']] },
   { h: 'Kinek mi a dolga?' },

@@ -7,8 +7,8 @@ window.TEMAK = {
   js1: { nev: 'JavaScript alapok', v: 0, s: 16 }, js2: { nev: 'Tömbök, DOM, aszinkron', v: 0, s: 20 },
   sql1: { nev: 'SQL-lekérdezések', v: 1, s: 24 }, sql2: { nev: 'SQL haladó', v: 1, s: 21 },
   http: { nev: 'HTTP és REST', v: 1, s: 23 }, arch: { nev: 'Backend felépítés', v: 1, s: 22 },
-  hw: { nev: 'Hardver', v: 2, s: 22 }, parancs: { nev: 'Rendszer és parancsok', v: 2, s: 10 },
-  halo: { nev: 'Hálózat', v: 2, s: 16 }, bizt: { nev: 'Biztonság és felhő', v: 2, s: 12 },
+  hw: { nev: 'Hardver', v: 2, s: 25 }, parancs: { nev: 'Rendszer és parancsok', v: 2, s: 10 },
+  halo: { nev: 'Hálózat', v: 2, s: 13 }, halo2: { nev: 'Hálózat mélyebben (régi sorok, kiegészítő)', v: 2, s: 0 }, bizt: { nev: 'Biztonság és felhő', v: 2, s: 12 },
   git: { nev: 'Git', v: 3, s: 26 }, agilis: { nev: 'Agilis és projekt', v: 3, s: 12 }, teszt: { nev: 'Tesztelés', v: 3, s: 22 },
   algo: { nev: 'Algoritmusok (kiegészítő)', v: 3, s: 0 } };
 
