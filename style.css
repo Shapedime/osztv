@@ -178,3 +178,6 @@ kbd { border: 2px solid var(--vonal); border-radius: 8px; min-width: 1.9em; text
 #uzenet { top: 4rem; bottom: auto; transform: translate(-50%, -300%); border-radius: 14px; font-weight: 700; text-align: center; }
 .jatekok { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
 @media (min-width: 1000px) { .jatekok { grid-template-columns: 1fr 1fr; } }
+.napval { display: flex; justify-content: space-between; align-items: center; margin: 0 0 .5rem; }
+.napval button { font: inherit; font-weight: 800; color: var(--kek); background: none; border: 0; padding: .35rem .2rem; cursor: pointer; border-radius: 8px; }
+.napval button:hover { background: color-mix(in srgb, var(--kek) 12%, transparent); } .napval button:disabled { visibility: hidden; }

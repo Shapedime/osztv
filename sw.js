@@ -1,5 +1,5 @@
 // Net nélküli működés: ha van net, a friss fájl jön, ha nincs vagy lassú, akkor a tárolt.
-const TAR = 'hegymenet-1';
+const TAR = 'hegymenet-2';
 const FAJLOK = [
   './', 'style.css', 'abrak.js', 'szinkron.js', 'app.js', 'manifest.webmanifest', 'ikon-192.png', 'ikon-512.png',
   'adat/terv.js', 'adat/kerdesek.js', 'adat/leckek.js', 'adat/jatekok.js',

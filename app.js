@@ -115,9 +115,9 @@ function hang(tipus) {
 
 // ---------- keret ----------
 const OLDALAK = { ma: ['Mai nap', maOldal, 'Ma'], terkep: ['Térkép', terkepOldal, 'Térkép'], kihivas: ['Kihívások', kihivasOldal, 'Játék'], hibak: ['Hibáim', hibakOldal, 'Hibáim'], proba: ['Próbavizsga', probaOldal, 'Próba'], stat: ['Eredmények', statOldal, 'Profil'] };
-let lepes = null, billentyu = null, takarit = null;
+let lepes = null, munkaNap = null, billentyu = null, takarit = null;
 function ujra(html, cls = '') { oldalon = false; takarit?.(); takarit = null; billentyu = null; T.className = cls; T.innerHTML = html; window.scrollTo(0, 0); }
-function megy(o, marad) { if (!marad) lepes = null; document.body.classList.remove('fokusz'); fejlec(o); OLDALAK[o][1](); oldalon = true; }
+function megy(o, marad) { if (!marad) lepes = munkaNap = null; document.body.classList.remove('fokusz'); fejlec(o); OLDALAK[o][1](); oldalon = true; }
 function fejlec(akt) {
   if (akt) fejlec.akt = akt; const s = szint(), n = esedekes().length;
   $('#menu').innerHTML = Object.entries(OLDALAK).map(([k, [nev, , rov]]) => `<button type="button" data-o="${k}" aria-label="${nev}${k === 'hibak' && n ? `, ${n} esedékes` : ''}" ${k === fejlec.akt ? 'aria-current="page"' : ''}>${ikon(k)}<span class="hosszu">${nev}</span><span class="rovid">${rov}</span>${k === 'hibak' && n ? `<b class="db">${n}</b>` : ''}</button>`).join('');
@@ -153,8 +153,10 @@ function lepesek(t) {
   if (['tanul', 'gyenge', 'konnyu', 'utolso'].includes(t.tip)) l.push({ n: 'Lezárás', p: 5, f: () => lezaras(t) });
   return l;
 }
-function indit(i) { const t = napAdat(MA()); lepes = i; lepesek(t)[i].f(); }
-function kesz() { const n = maiNap(); n.aktiv = 1; if (lepes != null && !n.kesz[lepes]) { n.kesz[lepes] = 1; xp(20); } lepes = null; ment(); jelvenyek(); megy('ma'); }
+function indit(i, d = MA()) { const t = napAdat(d); lepes = i; munkaNap = d; lepesek(t)[i].f(); }
+function kesz() { const d = munkaNap || MA(), n = A.napok[d] ||= { kesz: {}, db: 0 }; n.aktiv = 1; maiNap().aktiv = 1; if (lepes != null && !n.kesz[lepes]) { n.kesz[lepes] = 1; xp(20); } ment(); jelvenyek(); megy('ma'); if (d !== MA()) maOldal(d); }
+// a próba a saját tervnapján is pipát kap, akkor is, ha máskor töltötted ki
+function probaPipa(ev) { const t = TERV.find(x => x.tip === 'proba' && x.ev === ev); if (t) { const n = A.napok[t.d] ||= { kesz: {}, db: 0 }; n.kesz[0] = 1; n.aktiv = 1; } }
 const TIPSZ = { piheno: 'Ma ne tanulj. A sorozatod nem szakad meg, a pihenés is a terv része.', si: 'Jó síelést! Új anyag nincs. Ha a felvonóban unatkozol, jöhet pár kártya.', verseny: 'Ma mutasd meg, mit tudsz. Minden egyválaszos kérdésre jelölj valamit, és hagyj 15 percet ellenőrzésre.', elotte: 'A terv december 14-én indul a szintfelmérővel. Addig nyugodtan körülnézhetsz.', utana: 'A terv véget ért. Remélem, megvolt a 180 pont!', utolso: 'Semmi új, csak ami már megvan. Utána pihenj, és feküdj le időben.' };
 
 function gerinc(valasztott) {
@@ -174,10 +176,10 @@ const cel = (ik, nev, v, m, sz) => `<li class="${v >= m ? 'kesz' : ''}">${ikon(v
 function maOldal(nezett = MA()) {
   const ma = MA(), t = napAdat(nezett), l = lepesek(t), maE = nezett === ma, n = A.napok[nezett] || { kesz: {}, db: 0 }, hatra = napok(ma, VERSENY), b = becsles();
   const perc = l.reduce((a, x) => a + x.p, 0), kov = l.findIndex((_, i) => !n.kesz[i]), kdb = l.filter((_, i) => n.kesz[i]).length, vil = t.temak ? TEMAK[t.temak[0]].v : 3, es = esedekes().length;
-  const mond = t.miert ? esc(t.miert) : TIPSZ[t.tip] || (!maE ? (nezett > ma ? 'Ez még előttünk van. Ha eljön a napja, itt indulhatsz.' : 'Ez a nap már elmúlt. Ami kimaradt, azt nem kell bepótolni.') : kov < 0 ? 'Mára kész vagy. Szép munka!' : kdb ? DICSER[kdb % DICSER.length] : t.tip === 'felmero' ? 'Szia! Nézzük meg, honnan indulunk. Nem baj, ha sokat nem tudsz.' : t.tip === 'proba' ? 'Nagy nap! Legyen kéznél papír, toll és számológép, aztán jöhet a három óra.' : t.tip === 'tanul' ? `Szia! Ma ez a téma: ${esc(t.cim)}. Kezdjük a bemelegítéssel!` : 'Szia! Ma ismétlünk: ebből lesz a legtöbb pont.');
-  ujra(`<div class="mater"><div><section class="egyseg ${VILAGOK[vil].szin}"><div><p>${kiirNap(nezett)}${maE ? ', ma' : ''}</p><h1>${esc(t.cim)}</h1></div>${l.length ? `<b>${perc >= 180 ? '3 óra' : perc + ' perc'}</b>` : ''}</section>
+  const mond = t.miert ? esc(t.miert) : TIPSZ[t.tip] || (!maE ? (kov < 0 ? 'Ezt a napot már teljesítetted. Szép munka!' : nezett > ma ? 'Ez még előttünk van, de ha van kedved, már most nekiállhatsz.' : kdb ? 'Félúton vagy, innen folytathatod.' : 'Ez a nap kimaradt? Semmi baj, itt bepótolhatod.') : kov < 0 ? 'Mára kész vagy. Szép munka!' : kdb ? DICSER[kdb % DICSER.length] : t.tip === 'felmero' ? 'Szia! Nézzük meg, honnan indulunk. Nem baj, ha sokat nem tudsz.' : t.tip === 'proba' ? 'Nagy nap! Legyen kéznél papír, toll és számológép, aztán jöhet a három óra.' : t.tip === 'tanul' ? `Szia! Ma ez a téma: ${esc(t.cim)}. Kezdjük a bemelegítéssel!` : 'Szia! Ma ismétlünk: ebből lesz a legtöbb pont.');
+  ujra(`<div class="mater"><div><nav class="napval" aria-label="Napok"><button type="button" id="elozo" ${nezett <= KEZDET ? 'disabled' : ''}>‹ Előző nap</button>${!maE ? `<button type="button" id="mara">Ma</button>` : ''}<button type="button" id="kovnap" ${nezett >= VERSENY ? 'disabled' : ''}>Következő nap ›</button></nav><section class="egyseg ${VILAGOK[vil].szin}"><div><p>${kiirNap(nezett)}${maE ? ', ma' : ''}</p><h1>${esc(t.cim)}</h1></div>${l.length ? `<b>${perc >= 180 ? '3 óra' : perc + ' perc'}</b>` : ''}</section>
     ${buborek(mond, t.tip === 'piheno' ? 'alszik' : 'vidam')}
-    ${l.length ? `<ol class="osveny ${VILAGOK[vil].szin}">${l.map((x, i) => { const k = n.kesz[i], akt = maE && i === kov; return `<li class="${k ? 'kesz' : akt ? 'kov' : ''}" style="--x:${[0, -52, -74, -30, 34][i % 5]}px">${akt ? '<span class="start">Kezdés</span>' : ''}<button type="button" class="csomo" ${maE ? `data-l="${i}"` : 'disabled'} aria-label="${esc(x.n)}, ${k ? 'kész, újra' : 'indítás'}">${ikon(k ? 'pipa' : maE ? lepesIkon(x.n) : 'zar')}</button><b>${esc(x.n)}</b><small>${x.p >= 180 ? '3 óra' : x.p + ' perc'}</small></li>`; }).join('')}</ol>` : ''}
+    ${l.length ? `<ol class="osveny ${VILAGOK[vil].szin}">${l.map((x, i) => { const k = n.kesz[i], akt = i === kov; return `<li class="${k ? 'kesz' : akt ? 'kov' : ''}" style="--x:${[0, -52, -74, -30, 34][i % 5]}px">${akt ? `<span class="start">${maE ? 'Kezdés' : nezett < ma ? 'Pótlás' : 'Előre'}</span>` : ''}<button type="button" class="csomo" data-l="${i}" aria-label="${esc(x.n)}, ${k ? 'kész, újra' : 'indítás'}">${ikon(k ? 'pipa' : lepesIkon(x.n))}</button><b>${esc(x.n)}</b><small>${x.p >= 180 ? '3 óra' : x.p + ' perc'}</small></li>`; }).join('')}</ol>` : ''}
     ${!maE ? `<p class="kozepre">${gomb('vissza', 'Vissza a mai naphoz', 'mas')}</p>` : ''}${t.tip === 'elotte' || t.tip === 'utana' ? `<p class="kozepre">${gomb('szabad', 'Vegyes gyakorlás, 10 kérdés')}</p>` : ''}
     ${maE && ['tanul', 'gyenge', 'konnyu', 'hibak'].includes(t.tip) && !n.aktiv ? `<p class="kozepre">${gomb('mento', 'Csak 10 percem van', 'mas')}<br><span class="halk">Ez is megtartja a sorozatot.</span></p>` : ''}</div>
     <aside><section class="doboz"><h2>Napi célok</h2><ul class="celok">${maE && l.length ? cel('ma', 'Járd végig a mai ösvényt', kdb, l.length) : ''}${cel('kihivas', 'Válaszolj 20 kérdésre', A.napok[ma]?.db || 0, 20)}${cel('hibak', 'Ismételd át az esedékes hibákat', es ? 0 : 1, 1, es ? es + ' vár' : 'kész')}</ul></section>
@@ -185,7 +187,11 @@ function maOldal(nezett = MA()) {
     ${felho && !felho.van && location.protocol !== 'file:' ? `<section class="doboz"><h2>Telefonon és gépen is?</h2><p>Kösd össze az eszközeidet, és mindenhol ugyanott folytatod.</p>${gomb('osszekot', 'Összekötés', 'mas')}</section>` : ''}</aside></div>
     <section class="doboz"><h2>A teljes út</h2>${gerinc(nezett)}</section>`);
   $$('.nap').forEach(g => { const f = () => maOldal(g.dataset.d); g.onclick = f; g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }; });
-  $$('[data-l]').forEach(g => g.onclick = () => indit(+g.dataset.l));
+  $$('[data-l]').forEach(g => g.onclick = () => {
+    if (t.tip === 'proba' && ma < PROBA[t.ev][2] && !A.proba[t.ev] && !g.dataset.biztos) { g.dataset.biztos = 1; return uzen('Ez a próba még zárolva van: ha most megnézed, később nem méri a valódi tudásodat. Ha mégis kezdenéd, nyomd meg újra.'); }
+    indit(+g.dataset.l, nezett);
+  });
+  $('#elozo').onclick = () => maOldal(nezett > VERSENY ? VERSENY : plusz(nezett, -1)); $('#kovnap').onclick = () => maOldal(nezett < KEZDET ? KEZDET : plusz(nezett, 1)); if ($('#mara')) $('#mara').onclick = () => maOldal();
   if ($('#osszekot')) $('#osszekot').onclick = () => { megy('stat'); $('#kozos').scrollIntoView(); };
   if ($('#mento')) $('#mento').onclick = () => { lepes = null; bemelegit(8, () => villam(t.temak)); };
   if ($('#vissza')) $('#vissza').onclick = () => maOldal();
@@ -367,7 +373,7 @@ function probaNyit(ev) {
   const p = A.proba[ev]; if (p?.vege) return probaEredmeny(ev); if (p?.start) return probaFut(ev);
   ujra(`<section class="szuk"><h1>${PROBA[ev][0]}: ${PROBA[ev][1]}</h1><p>Tegyél magad elé papírt, tollat, számológépet és vizet. A telefon maradjon másik szobában. Az óra akkor is megy, ha bezárod az oldalt.</p>${ev === 2024 ? `<p>Ezt a sort a hivatalos oldalon is kitöltheted: <a href="https://oktatas.mkik.hu/elearning/mod/quiz/view.php?id=21220" target="_blank" rel="noopener">MKIK gyakorlóteszt</a>. Ott a verseny felületét is megszokod, itt viszont a hibáid automatikusan bekerülnek az ismétlésbe.</p><p class="halk">A 2024-es sor nagyrészt a 2022-es és 2023-as kérdéseket ismétli, amelyeket itt is gyakorolsz. Ezért az eredménye szebb lehet a valós tudásodnál. A mérvadó a 2025-ös és a 2026-os próba.</p><p><label>A hivatalos oldalon csináltam, a pontszámom (0-300): <input id="hiv" type="number" min="0" max="300"></label> ${gomb('hivm', 'Mentés', 'mas')}</p>` : ''}${gomb('ok', 'Indul a 180 perc')}</section>`);
   $('#ok').onclick = () => { A.proba[ev] = { start: Date.now(), v: {}, jel: {} }; ment(); probaFut(ev); };
-  if ($('#hivm')) $('#hivm').onclick = () => { const n = +$('#hiv').value; if ($('#hiv').value === '' || n < 0 || n > 300) return uzen('Adj meg egy számot 0 és 300 között.'); A.proba[ev] = { hiv: n }; ment(); const m = maiNap(); m.aktiv = 1; if (TERV.some(t => t.d === MA() && t.ev === ev)) m.kesz[0] = 1; ment(); if (n >= 180) jelveny('vonal'); lepes != null ? kesz() : megy('proba'); };
+  if ($('#hivm')) $('#hivm').onclick = () => { const n = +$('#hiv').value; if ($('#hiv').value === '' || n < 0 || n > 300) return uzen('Adj meg egy számot 0 és 300 között.'); A.proba[ev] = { hiv: n }; ment(); maiNap().aktiv = 1; probaPipa(ev); ment(); if (n >= 180) jelveny('vonal'); lepes != null ? kesz() : megy('proba'); };
 }
 function probaFut(ev) {
   const K = proba(ev), P = A.proba[ev]; let i = P.hol || 0, ido; document.body.classList.add('fokusz');
@@ -393,7 +399,7 @@ const VRESZ = ev => ev === 2024 ? ['IT-alapok', 'Hálózatok', 'Programozás és
 function ertekel(ev) {
   const K = proba(ev), P = A.proba[ev]; if (P.vege) return; P.vege = Date.now(); P.pont = 0; P.resz = [0, 0, 0, 0]; P.hibak = [];
   K.forEach(q => { const p = pont(q, P.v[q.id]); P.pont += p; P.resz[q.r - 1] += p; const ok = p >= q.p - .001; konyvel(q, ok); if (!ok) P.hibak.push(q.id); });
-  P.pont = Math.round(P.pont * 10) / 10; P.nap = MA(); const n = maiNap(); n.aktiv = 1; if (TERV.some(t => t.d === MA() && t.ev === ev)) n.kesz[0] = 1; ment(); xp(150); if (P.pont >= 180) jelveny('vonal'); if (P.pont >= 200) jelveny('csucs');
+  P.pont = Math.round(P.pont * 10) / 10; P.nap = MA(); maiNap().aktiv = 1; probaPipa(ev); ment(); xp(150); if (P.pont >= 180) jelveny('vonal'); if (P.pont >= 200) jelveny('csucs');
 }
 function probaEredmeny(ev) {
   const K = proba(ev), P = A.proba[ev], max = [1, 2, 3, 4].map(r => K.filter(q => q.r === r).reduce((a, q) => a + q.p, 0)), tm = {};
