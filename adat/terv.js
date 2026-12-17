@@ -3,14 +3,13 @@ window.VILAGOK = [
   { nev: 'Frontend', pont: 90, szin: 'kek' }, { nev: 'Backend', pont: 90, szin: 'piros' },
   { nev: 'IT-alapok', pont: 60, szin: 'zold' }, { nev: 'Fejlesztés és tesztelés', pont: 60, szin: 'sarga' } ];
 window.TEMAK = {
-  html: { nev: 'HTML', v: 0, s: 22 }, css: { nev: 'CSS', v: 0, s: 22 }, bootstrap: { nev: 'Bootstrap', v: 0, s: 10 },
-  js1: { nev: 'JavaScript alapok', v: 0, s: 16 }, js2: { nev: 'Tömbök, DOM, aszinkron', v: 0, s: 20 },
-  sql1: { nev: 'SQL-lekérdezések', v: 1, s: 24 }, sql2: { nev: 'SQL haladó', v: 1, s: 21 },
-  http: { nev: 'HTTP és REST', v: 1, s: 23 }, arch: { nev: 'Backend felépítés', v: 1, s: 22 },
-  hw: { nev: 'Hardver', v: 2, s: 25 }, parancs: { nev: 'Rendszer és parancsok', v: 2, s: 10 },
-  halo: { nev: 'Hálózat', v: 2, s: 13 }, halo2: { nev: 'Hálózat mélyebben (régi sorok, kiegészítő)', v: 2, s: 0 }, bizt: { nev: 'Biztonság és felhő', v: 2, s: 12 },
-  git: { nev: 'Git', v: 3, s: 26 }, agilis: { nev: 'Agilis és projekt', v: 3, s: 12 }, teszt: { nev: 'Tesztelés', v: 3, s: 22 },
-  algo: { nev: 'Algoritmusok (kiegészítő)', v: 3, s: 0 } };
+  html: { nev: 'HTML', v: 0, s: 22 }, css: { nev: 'CSS', v: 0, s: 19 }, bootstrap: { nev: 'Bootstrap', v: 0, s: 8 },
+  js1: { nev: 'JavaScript alapok', v: 0, s: 17 }, js2: { nev: 'Tömbök, DOM, aszinkron', v: 0, s: 24 },
+  sql1: { nev: 'SQL-lekérdezések', v: 1, s: 19 }, sql2: { nev: 'SQL haladó', v: 1, s: 20 },
+  http: { nev: 'HTTP és REST', v: 1, s: 26 }, arch: { nev: 'Backend felépítés', v: 1, s: 25 },
+  hw: { nev: 'Hardver', v: 2, s: 24 }, parancs: { nev: 'Rendszer és parancsok', v: 2, s: 10 },
+  halo: { nev: 'Hálózat', v: 2, s: 13 }, bizt: { nev: 'Biztonság és felhő', v: 2, s: 13 },
+  git: { nev: 'Git', v: 3, s: 30 }, agilis: { nev: 'Agilis és projekt', v: 3, s: 10 }, teszt: { nev: 'Tesztelés', v: 3, s: 20 } };
 
 // Naptár. tip: felmero | tanul | konnyu | piheno | proba | hibak | gyenge | si | utolso | verseny
 // kihivas: villam | hiba | kiir | par | fonok:<id> | szabad
@@ -29,7 +28,7 @@ window.TERV = [
   { d: '2026-12-25', tip: 'piheno', cim: 'Pihenő' },
   { d: '2026-12-26', tip: 'konnyu', cim: 'Könnyű nap', kihivas: 'kiir' },
   { d: '2026-12-27', tip: 'tanul', cim: 'JavaScript 2', lecke: 'js2', temak: ['js2'], kihivas: 'fonok:js' },
-  { d: '2026-12-28', tip: 'proba', cim: '1. próba: 2024-es sor', ev: 2024 },
+  { d: '2026-12-28', tip: 'proba', cim: '1. próba: vegyes sor', ev: 2024 },
   { d: '2026-12-29', tip: 'hibak', cim: 'A próba hibái, majd HTTP és REST', lecke: 'http', temak: ['http'], kihivas: 'par' },
   { d: '2026-12-30', tip: 'tanul', cim: 'Tesztelés', lecke: 'teszt', temak: ['teszt'], kihivas: 'fonok:teszt' },
   { d: '2026-12-31', tip: 'piheno', cim: 'Pihenő' },

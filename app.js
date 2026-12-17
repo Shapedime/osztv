@@ -48,11 +48,34 @@ function sorozat() {
 
 // ---------- kérdések ----------
 const probaTar = {};
-function proba(ev) { if (!probaTar[ev]) { const b = atob(PROBAK[ev]); probaTar[ev] = JSON.parse(new TextDecoder().decode(Uint8Array.from(b, c => c.charCodeAt(0)))); } return probaTar[ev]; }
+// az 1. próba a gyakorlókérdésekből áll össze az új (2025 óta érvényes) szerkezetben; a sorrend és a pontok a mentésben vannak
+function vegyesSor() {
+  const P = A.proba[2024], k = P?.sor?.join(); if (!k) return [];
+  if (probaTar[2024]?.kulcs !== k) { probaTar[2024] = P.sor.map(x => { const [id, p] = x.split(':'), q = INDEX.get(id); return q && { ...q, r: TEMAK[q.t].v + 1, p: +p }; }).filter(Boolean); probaTar[2024].kulcs = k; }
+  return probaTar[2024];
+}
+function vegyesValogat() {
+  const sor = [], PONT = [2, 3, 3, 2];
+  for (let v = 0; v < 4; v++) {
+    const tm = Object.keys(TEMAK).filter(x => TEMAK[x].v === v && TEMAK[x].s), ossz = tm.reduce((a, x) => a + TEMAK[x].s, 0);
+    // 30 kérdés a részben, a témák súlya szerint elosztva
+    const db = Object.fromEntries(tm.map(x => [x, Math.floor(30 * TEMAK[x].s / ossz)])); let hiany = 30 - Object.values(db).reduce((a, b) => a + b, 0);
+    for (const x of [...tm].sort((a, b) => (30 * TEMAK[b].s / ossz % 1) - (30 * TEMAK[a].s / ossz % 1))) if (hiany > 0) { db[x]++; hiany--; }
+    const resz = [];
+    for (const t of tm) {
+      // egyválaszos kérdések; előbb azok, amelyekkel még nem találkoztál
+      const k = kever(KERDESEK.filter(q => q.t === t && !q.bal && q.j.length === 1)).sort((a, b) => !!A.k[a.id] - !!A.k[b.id]);
+      resz.push(...k.slice(0, db[t]));
+    }
+    sor.push(...kever(resz).map(q => q.id + ':' + PONT[v]));
+  }
+  return sor;
+}
+function proba(ev) { if (ev == 2024) return vegyesSor(); if (!probaTar[ev]) { const b = atob(PROBAK[ev]); probaTar[ev] = JSON.parse(new TextDecoder().decode(Uint8Array.from(b, c => c.charCodeAt(0)))); } return probaTar[ev]; }
 const KIIR = KIIRAS.map((q, i) => ({ id: 'm-' + (i + 1), t: q.t, e: 'saját', p: 2, k: 'Mit ír ki?\n```\n' + q.k + '\n```', v: q.v, j: [q.j], m: q.m }));
 KERDESEK.forEach(q => { if (q.e === 'saját') q.k = q.k.replace(/ \(\d jó válasz\)/, ''); }); // a darabszámot a kvíz külön kiírja
 const INDEX = new Map([...KERDESEK, ...KIIR].map(q => [q.id, q]));
-const kerdes = id => INDEX.get(id) || (/^202[456]-/.test(id) ? proba(+id.slice(0, 4)).find(q => q.id === id) : null);
+const kerdes = id => INDEX.get(id) || (/^202[56]-/.test(id) ? proba(+id.slice(0, 4)).find(q => q.id === id) : null);
 const jo = (q, v) => v != null && (q.bal ? q.j.every((x, i) => v[i] === x) : q.b ? q.j.includes(v[0]) : v.length === q.j.length && q.j.every(x => v.includes(x)));
 /** Pontozás: egyválaszosnál minden vagy semmi; többválaszosnál a rossz jelölés levon; nulla alá nem megy. */
 function pont(q, v) {
@@ -252,7 +275,7 @@ const helyes = q => q.bal ? q.bal.map((b, i) => `${b}: ${q.jobb[q.j[i]]}`).join(
 const gyakorol = (temak, n, cim, vege) => kviz({ kerdesek: valogat(temak, n), cim, vege: e => osszegzo('Gyakorlás kész', e, vege) });
 function bemelegit(n, vege) {
   let k = kever(esedekes()).slice(0, n);
-  if (k.length < n) { const volt = Object.keys(A.t).filter(t => TEMAK[t].s), van = new Set(k.map(q => q.id)); k = k.concat(valogat(volt.length ? gyengek(5, x => volt.some(t => TEMAK[t] === x)) : gyengek(5), n).filter(q => !van.has(q.id)).slice(0, n - k.length)); }
+  if (k.length < n) { const volt = Object.keys(A.t).filter(t => TEMAK[t]?.s), van = new Set(k.map(q => q.id)); k = k.concat(valogat(volt.length ? gyengek(5, x => volt.some(t => TEMAK[t] === x)) : gyengek(5), n).filter(q => !van.has(q.id)).slice(0, n - k.length)); }
   kviz({ kerdesek: k, cim: 'Bemelegítés', vege: e => osszegzo('Bemelegítés kész', e, vege) });
 }
 function felmero() {
@@ -360,7 +383,7 @@ function probaHibak() {
 }
 
 // ---------- próbavizsga ----------
-const PROBA = { 2024: ['1. próba', '2024-es sor', '2026-12-28'], 2025: ['2. próba', '2025-ös sor', '2027-01-03'], 2026: ['Főpróba', '2026-os sor', '2027-01-10'] }, IDO = 180 * 60;
+const PROBA = { 2024: ['1. próba', 'vegyes sor, új szerkezet', '2026-12-28'], 2025: ['2. próba', '2025-ös sor', '2027-01-03'], 2026: ['Főpróba', '2026-os sor', '2027-01-10'] }, IDO = 180 * 60;
 const ora = s => `${s / 3600 | 0}:${String((s / 60 | 0) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 function probaOldal() {
   ujra(`<h1>Próbavizsga</h1><p>180 perc, 300 pont, a verseny szabályai szerint. Segédeszköz: toll, papír és nem programozható számológép.</p>
@@ -371,9 +394,8 @@ function probaOldal() {
 }
 function probaNyit(ev) {
   const p = A.proba[ev]; if (p?.vege) return probaEredmeny(ev); if (p?.start) return probaFut(ev);
-  ujra(`<section class="szuk"><h1>${PROBA[ev][0]}: ${PROBA[ev][1]}</h1><p>Tegyél magad elé papírt, tollat, számológépet és vizet. A telefon maradjon másik szobában. Az óra akkor is megy, ha bezárod az oldalt.</p>${ev === 2024 ? `<p>Ezt a sort a hivatalos oldalon is kitöltheted: <a href="https://oktatas.mkik.hu/elearning/mod/quiz/view.php?id=21220" target="_blank" rel="noopener">MKIK gyakorlóteszt</a>. Ott a verseny felületét is megszokod, itt viszont a hibáid automatikusan bekerülnek az ismétlésbe.</p><p class="halk">A 2024-es sor nagyrészt a 2022-es és 2023-as kérdéseket ismétli, amelyeket itt is gyakorolsz. Ezért az eredménye szebb lehet a valós tudásodnál. A mérvadó a 2025-ös és a 2026-os próba.</p><p><label>A hivatalos oldalon csináltam, a pontszámom (0-300): <input id="hiv" type="number" min="0" max="300"></label> ${gomb('hivm', 'Mentés', 'mas')}</p>` : ''}${gomb('ok', 'Indul a 180 perc')}</section>`);
-  $('#ok').onclick = () => { A.proba[ev] = { start: Date.now(), v: {}, jel: {} }; ment(); probaFut(ev); };
-  if ($('#hivm')) $('#hivm').onclick = () => { const n = +$('#hiv').value; if ($('#hiv').value === '' || n < 0 || n > 300) return uzen('Adj meg egy számot 0 és 300 között.'); A.proba[ev] = { hiv: n }; ment(); maiNap().aktiv = 1; probaPipa(ev); ment(); if (n >= 180) jelveny('vonal'); lepes != null ? kesz() : megy('proba'); };
+  ujra(`<section class="szuk"><h1>${PROBA[ev][0]}: ${PROBA[ev][1]}</h1><p>Tegyél magad elé papírt, tollat, számológépet és vizet. A telefon maradjon másik szobában. Az óra akkor is megy, ha bezárod az oldalt.</p>${ev === 2024 ? '<p>Ez a sor a gyakorlókérdésekből áll össze, a 2025-ös verseny szerkezetében: négy rész, mindegyikben 30 kérdés. IT-alapismeretek 60, Frontend 90, Backend 90, Fejlesztés és tesztelés 60 pont. Elsősorban olyan kérdéseket kapsz, amelyekkel még nem találkoztál.</p>' : ''}${gomb('ok', 'Indul a 180 perc')}</section>`);
+  $('#ok').onclick = () => { A.proba[ev] = { start: Date.now(), v: {}, jel: {}, ...(ev === 2024 ? { sor: vegyesValogat() } : {}) }; ment(); probaFut(ev); };
 }
 function probaFut(ev) {
   const K = proba(ev), P = A.proba[ev]; let i = P.hol || 0, ido; document.body.classList.add('fokusz');
@@ -395,7 +417,7 @@ function probaFut(ev) {
   }
   mutat(); ido = setInterval(() => { const m = marad(), o = $('.nagyora'); if (!o) return clearInterval(ido); o.textContent = ora(m); o.classList.toggle('rossz', m < 900); if (!m) { uzen('Lejárt az idő, beadtam a próbát.'); vege(); } }, 1000); takarit = () => clearInterval(ido);
 }
-const VRESZ = ev => ev === 2024 ? ['IT-alapok', 'Hálózatok', 'Programozás és adatbázis', 'Szoftver- és webfejlesztés'] : ['IT-alapismeretek', 'Frontend', 'Backend', 'Fejlesztés és tesztelés'];
+const VRESZ = () => ['IT-alapismeretek', 'Frontend', 'Backend', 'Fejlesztés és tesztelés'];
 function ertekel(ev) {
   const K = proba(ev), P = A.proba[ev]; if (P.vege) return; P.vege = Date.now(); P.pont = 0; P.resz = [0, 0, 0, 0]; P.hibak = [];
   K.forEach(q => { const p = pont(q, P.v[q.id]); P.pont += p; P.resz[q.r - 1] += p; const ok = p >= q.p - .001; konyvel(q, ok); if (!ok) P.hibak.push(q.id); });

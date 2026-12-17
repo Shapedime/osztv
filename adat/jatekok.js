@@ -42,10 +42,6 @@ window.KIIRAS = [
   { t: 'js2', k: 'console.log([10, 9, 1].sort());', v: ['[1, 10, 9]', '[1, 9, 10]', '[10, 9, 1]', 'Hiba'], j: 0, m: 'A sort alapból szövegként rendez! Számokhoz: sort((a, b) => a - b).' },
   { t: 'js2', k: 'console.log(/^[A-Z]{2}[0-9]+$/.test("AB12"));', v: ['true', 'false', 'AB12', '12'], j: 0, m: 'Két nagybetű, utána legalább egy számjegy.' },
   { t: 'js2', k: 'console.log("A");\nsetTimeout(() => console.log("B"), 0);\nconsole.log("C");', v: ['A C B', 'A B C', 'B A C', 'A C'], j: 0, m: 'Az időzített függvény a sorban lévő kód után fut, 0 ms esetén is.' },
-  { t: 'algo', k: 'int x = 7;\nConsole.WriteLine(x / 2);      // C#', v: ['3', '3.5', '4', '1'], j: 0, m: 'Két egész osztása egész: a tört rész elvész.' },
-  { t: 'algo', k: 'int s = 0;\nfor (int i = 1; i <= 4; i++) s += i;\nConsole.WriteLine(s);', v: ['10', '4', '6', '24'], j: 0, m: '1 + 2 + 3 + 4.' },
-  { t: 'algo', k: 'int i = 10;\ndo { i++; } while (i < 5);\nConsole.WriteLine(i);', v: ['11', '10', '5', 'Semmit'], j: 0, m: 'A hátultesztelős ciklus egyszer mindig lefut.' },
-  { t: 'algo', k: 'int F(int n) { return n <= 1 ? 1 : n * F(n - 1); }\nConsole.WriteLine(F(5));', v: ['120', '15', '25', '24'], j: 0, m: 'Faktoriális: 5 · 4 · 3 · 2 · 1.' }
 ];
 
 // Párosító
